@@ -1,0 +1,36 @@
+.container {
+  max-width: 400px;
+  margin: 80px auto;
+  padding: 30px;
+  text-align: center;
+  border-radius: 12px;
+  background: #f9fafb;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+  font-family: Arial, sans-serif;
+}
+h2 {
+  margin-bottom: 20px;
+  color: #333;
+}
+.count {
+  font-size: 28px;
+  font-weight: bold;
+  color: #4f46e5;
+}
+.error {
+  color: red;
+  font-weight: bold;
+}
+.count {
+  font-size: 28px;
+  font-weight: bold;
+  color: #4f46e5;
+  transition: color 0.3s ease;
+}
+.count.danger {
+  color: red;
+}
+.expired{
+  color:gray;
+  text-align: center;
+}

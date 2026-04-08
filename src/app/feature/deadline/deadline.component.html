@@ -1,0 +1,19 @@
+<div class="container">
+  <h2>Deadline Countdown</h2>
+
+  <p *ngIf="error" class="error">Something went wrong</p>
+
+  <ng-container *ngIf="countdown$ | async as state; else loading">
+
+    <p class="count" [ngClass]="{ danger: state.seconds <= 10 }">
+      Seconds left to deadline: {{ state.seconds }}
+    </p>
+
+    <p *ngIf="state.seconds === 0" class="expired">Deadline reached!</p>
+
+  </ng-container>
+
+  <ng-template #loading>
+    <p>Loading...</p>
+  </ng-template>
+</div>
