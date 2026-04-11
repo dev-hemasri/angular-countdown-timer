@@ -1,18 +1,28 @@
 <div class="container">
   <h2>Deadline Countdown</h2>
 
-  <p *ngIf="error" class="error">Something went wrong</p>
+  <!-- ERROR STATE -->
+  <p *ngIf="error; else content" class="error">
+    Something went wrong
+  </p>
+  <button *ngIf="error" (click)="reload()">Retry</button>
 
-  <ng-container *ngIf="countdown$ | async as state; else loading">
+  <!-- SUCCESS / LOADING -->
+  <ng-template #content>
+    <ng-container *ngIf="countdown$ | async as state; else loading">
 
-    <p class="count" [ngClass]="{ danger: state.seconds <= 10 }">
-      Seconds left to deadline: {{ state.seconds }}
-    </p>
+      <p class="count" [ngClass]="{ danger: state.seconds <= 10 }">
+        ⏳ Time left: {{ formatTime(state.seconds) }}
+      </p>
 
-    <p *ngIf="state.seconds === 0" class="expired">Deadline reached!</p>
+      <p *ngIf="state.seconds === 0" class="expired">
+        Deadline reached!
+      </p>
 
-  </ng-container>
+    </ng-container>
+  </ng-template>
 
+  <!-- LOADING -->
   <ng-template #loading>
     <p>Loading...</p>
   </ng-template>
