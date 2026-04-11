@@ -5,7 +5,7 @@ import { of } from 'rxjs';
 @Injectable()
 export class MockDeadlineInterceptor implements HttpInterceptor {
 
-  private readonly DEADLINE = new Date(Date.now() + 60 * 1000); // 120 seconds from now
+  private readonly DEADLINE = new Date(Date.now() +120 * 1000); // 120 seconds from now
 
   intercept(req: HttpRequest<any>, next: HttpHandler) {
     if (req.url === '/api/deadline') {
